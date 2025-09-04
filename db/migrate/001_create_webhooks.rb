@@ -1,4 +1,4 @@
-class CreateWebhooks < ActiveRecord::Migration[4.2]
+class CreateWebhooks < ActiveRecord::Migration[6.1]
   def change
     create_table :webhooks do |t|
       t.string :url

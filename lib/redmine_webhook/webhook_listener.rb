@@ -13,7 +13,7 @@ module RedmineWebhook
       issue = context[:issue]
       controller = context[:controller]
       project = issue.project
-      webhooks = Webhook.where(:project_id => project.project.id)
+      webhooks = Webhook.where(:project_id => project.id)
       webhooks = Webhook.where(:project_id => 0) unless webhooks && webhooks.length > 0
       return unless webhooks
       post(webhooks, issue_to_json(issue, controller))
@@ -25,7 +25,7 @@ module RedmineWebhook
       controller = context[:controller]
       issue = context[:issue]
       project = issue.project
-      webhooks = Webhook.where(:project_id => project.project.id)
+      webhooks = Webhook.where(:project_id => project.id)
       webhooks = Webhook.where(:project_id => 0) unless webhooks && webhooks.length > 0
       return unless webhooks
       post(webhooks, journal_to_json(issue, journal, controller))
@@ -37,7 +37,7 @@ module RedmineWebhook
       controller = context[:controller]
       issue = context[:issue]
       project = issue.project
-      webhooks = Webhook.where(:project_id => project.project.id)
+      webhooks = Webhook.where(:project_id => project.id)
       webhooks = Webhook.where(:project_id => 0) unless webhooks && webhooks.length > 0
       return unless webhooks
       post(webhooks, journal_to_json(issue, journal, controller))
@@ -46,7 +46,7 @@ module RedmineWebhook
     def model_changeset_scan_commit_for_issue_ids_pre_issue_update(context = {})
       issue = context[:issue]
       journal = issue.current_journal
-      webhooks = Webhook.where(:project_id => issue.project.project.id)
+      webhooks = Webhook.where(:project_id => issue.project.id)
       webhooks = Webhook.where(:project_id => 0) unless webhooks && webhooks.length > 0
       return unless webhooks
       post(webhooks, journal_to_json(issue, journal, nil))
